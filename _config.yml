@@ -14,7 +14,7 @@ timezone: ''
 
 # URL
 ## Set your site url here. For example, if you use GitHub Page, set url as 'https://username.github.io/project'
-url: http://blog.samwei12.cn
+url: https://blog.samwei12.cn
 permalink: :year/:month/:day/:title/
 permalink_defaults:
 pretty_urls:
@@ -168,7 +168,7 @@ baidusitemap:
     path: sitemap.xml
 
 leancloud_counter_security:
-    enable_sync: true
+    enable_sync: false
     app_id: VPDYe1jWZ6OTKyIIN5LLntkR-MdYXbMMI
     app_key: 96K0LxMMLefKMgoLIahE1KFH
     username: samwei12 # Will be asked while deploying if is left blank

@@ -6,5 +6,4 @@ node_modules/
 public/
 .deploy*/
 .MWebMetaData
-package-lock.json
 .EagleFiler Metadata.plist
