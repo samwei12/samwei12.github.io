@@ -22,7 +22,7 @@ rss:
 # scheme: Pisces
 scheme: Gemini
 
-darkmode: true
+darkmode: false
 
 
 open_graph:
@@ -318,10 +318,10 @@ codeblock:
 # Reduce padding / margin indents on devices with narrow width.
 mobile_layout_economy: true
 
-# Theme color for browser UI and Gemini brand header (replaces legacy android_chrome_color).
+# Theme color for browser UI (replaces legacy android_chrome_color).
 theme_color:
-  light: "#1e293b"
-  dark: "#181b1f"
+  light: "#f7f8f7"
+  dark: "#f7f8f7"
 
 # Hide sticky headers and color the menu bar on Safari (iOS / macOS).
 safari_rainbow: false
