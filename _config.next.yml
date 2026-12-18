@@ -75,6 +75,7 @@ site_state: true
 # Value after `||` delimeter is the name of FontAwesome icon. If icon (with or without delimeter) is not specified, globe icon will be loaded.
 social:
   GitHub: https://github.com/samwei12 || fab fa-github
+  X: https://x.com/Samuel_Dong_ || fab fa-x-twitter
   E-Mail: mailto:dongxiaosen@icloud.com || fa fa-envelope
   #Weibo: https://weibo.com/yourname || weibo
   #Google: https://plus.google.com/yourname || google
@@ -258,7 +259,7 @@ reward:
 # Subscribe through Telegram Channel, Twitter, etc.
 # Usage: `Key: permalink || icon` (Font Awesome)
 follow_me:
-  #Twitter: https://twitter.com/username || fab fa-twitter
+  X: https://x.com/Samuel_Dong_ || fab fa-x-twitter
   #Telegram: https://t.me/channel_name || fab fa-telegram
   WeChat: /images/wechat_channel.jpg || fab fa-weixin
   RSS: /atom.xml || fa fa-rss
@@ -317,8 +318,10 @@ codeblock:
 # Reduce padding / margin indents on devices with narrow width.
 mobile_layout_economy: true
 
-# Android Chrome header panel color ($brand-bg / $headband-bg => $black-deep).
-android_chrome_color: "#222"
+# Theme color for browser UI and Gemini brand header (replaces legacy android_chrome_color).
+theme_color:
+  light: "#1e293b"
+  dark: "#181b1f"
 
 # Hide sticky headers and color the menu bar on Safari (iOS / macOS).
 safari_rainbow: false
@@ -342,8 +345,8 @@ tagcloud:
 # Dependencies: https://github.com/theme-next/theme-next-reading-progress
 reading_progress:
   enable: true
-  color: "#37c6c0"
-  height: 5px
+  color: "#0f766e"
+  height: 3px
 
 bookmark:
   enable: false
@@ -436,7 +439,14 @@ disqus:
 # See: https://theme-next.org/docs/third-party-services/statistics-and-analytics
 # ---------------------------------------------------------------
 
-# Note: Traffic analytics is handled by Cloudflare Web Analytics (auto-injected on samwei12.cn).
+# Cloudflare Web Analytics (NexT 8.29.0 native option)
+# Intentionally left empty here because blog.samwei12.cn is proxied via Cloudflare
+# with zone-level Web Analytics auto_install=true on samwei12.cn
+# (site_tag: 278d5cae22844ffbb859f4eb64c67f13, ruleset host="*", SRI + first-party /cdn-cgi/rum + spa:2).
+# Per Cloudflare FAQ, do not enable manual snippet alongside auto_install=true (duplicate beacons).
+# Only set the public RUM site token here if switching DNS to DNS-only or disabling edge auto_install.
+cloudflare_analytics:
+
 # Google Analytics
 google_analytics:
   tracking_id:

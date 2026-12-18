@@ -1,6 +1,6 @@
 # Hexo 博客项目指南
 
-这是一个基于 Hexo 和 NexT 主题的个人博客项目，`package.json` 声明 Hexo `^7.3.0`、NexT `8.24.1`（精确锁定），并使用 `package-lock.json` 锁定依赖树。
+这是一个基于 Hexo 和 NexT 主题的个人博客项目，`package.json` 声明 Hexo `^7.3.0`、NexT `8.29.0`（精确锁定），并使用 `package-lock.json` 锁定依赖树。
 
 ## 分支与发布
 
@@ -40,7 +40,7 @@
 
 ## 主题特性
 
-`_config.next.yml` 配置了 NexT（`8.24.1`）的 Gemini 方案：
+`_config.next.yml` 配置了 NexT（`8.29.0`）的 Gemini 方案：
 - 深色模式支持
 - 本地搜索功能（`hexo-generator-searchdb`）
 - 文章字数统计和阅读时间（`hexo-word-counter`）
@@ -67,7 +67,7 @@
 - `hexo-deployer-git`: Git 部署
 - `hexo-generator-*`: 各种生成器（归档、分类、RSS、首页、本地搜索、站点地图、标签）
 - `hexo-renderer-*`: 渲染器（EJS、Marked、Stylus）
-- `hexo-theme-next`: NexT 主题（锁定 `8.24.1`）
+- `hexo-theme-next`: NexT 主题（锁定 `8.29.0`）
 - `hexo-word-counter`: 字数统计
 - `hexo-related-posts`: 相关文章推荐
 

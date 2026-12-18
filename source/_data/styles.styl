@@ -1,7 +1,77 @@
 // 全局正文与标题优先使用 ZeoSeven 公益网字 CDN 提供的霞鹜文楷（LXGW WenKai），
-// 代码块与行内代码保持等宽字体；不改动 NexT 暗色模式变量与移动端响应式规则。
+// 代码块与行内代码保持等宽字体；亮色轻度对齐微信公众号经典阅读风，显式守护暗色模式对比度。
 $lxgw-sans = 'LXGW WenKai', 'LXGW WenKai Screen', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif
 $lxgw-mono = 'Fira Code', 'JetBrains Mono', 'LXGW WenKai Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace
+
+:root {
+  // 亮色模式：温润浅纸灰底 + 公众号经典炭灰正文 + 深炭标题 + 克制青绿强调色
+  --body-bg-color: #f7f8f7;
+  --content-bg-color: #ffffff;
+  --card-bg-color: #f4f7f6;
+  --text-color: #3f3f3f;
+  --heading-color: #1e293b;
+  --accent-color: #0f766e;
+  --accent-hover-color: #115e59;
+  --link-color: #0f766e;
+  --link-hover-color: #115e59;
+  --blockquote-color: #4b5563;
+  --blockquote-bg: #f3f8f7;
+  --subtle-border: #e5ebe8;
+  --inline-code-color: #0f5f58;
+  --inline-code-bg: #eef6f4;
+  --code-block-bg: #f6f8f7;
+  --code-block-border: #e5ebe8;
+  --code-gutter-bg: #edf2f0;
+  --code-gutter-fg: #6b7280;
+  --selection-bg: #0f766e;
+  --selection-color: #ffffff;
+  --menu-item-bg-color: #f1f5f4;
+  --table-row-odd-bg-color: #f8faf9;
+  --table-row-hover-bg-color: #eef5f3;
+
+  --btn-default-bg: #ffffff;
+  --btn-default-color: #0f766e;
+  --btn-default-border-color: #0f766e;
+  --btn-default-hover-bg: #0f766e;
+  --btn-default-hover-color: #ffffff;
+  --btn-default-hover-border-color: #0f766e;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    // 暗色模式：高对比深灰画布 + 柔和浅灰正文 + 提亮青绿强调色，确保无亮色硬编码泄漏
+    --body-bg-color: #1c1e21;
+    --content-bg-color: #25282c;
+    --card-bg-color: #2e3238;
+    --text-color: #d4d8dd;
+    --heading-color: #f1f5f9;
+    --accent-color: #2dd4bf;
+    --accent-hover-color: #5eead4;
+    --link-color: #2dd4bf;
+    --link-hover-color: #5eead4;
+    --blockquote-color: #b8c2c8;
+    --blockquote-bg: #2a3134;
+    --subtle-border: #373c42;
+    --inline-code-color: #5eead4;
+    --inline-code-bg: #2c3538;
+    --code-block-bg: #1e2124;
+    --code-block-border: #353a40;
+    --code-gutter-bg: #24282c;
+    --code-gutter-fg: #8b949e;
+    --selection-bg: #0f766e;
+    --selection-color: #f0fdfa;
+    --menu-item-bg-color: #2e3238;
+    --table-row-odd-bg-color: #2a2e33;
+    --table-row-hover-bg-color: #32373d;
+
+    --btn-default-bg: #25282c;
+    --btn-default-color: #2dd4bf;
+    --btn-default-border-color: #2dd4bf;
+    --btn-default-hover-bg: #0f766e;
+    --btn-default-hover-color: #f0fdfa;
+    --btn-default-hover-border-color: #0f766e;
+  }
+}
 
 body,
 h1, h2, h3, h4, h5, h6,
@@ -17,4 +87,196 @@ figure.highlight,
 figure.highlight pre,
 figure.highlight code {
   font-family: $lxgw-mono;
+}
+
+// 保护深色头部品牌标题（首页 seo:true 下 .site-title 为 h1），确保明暗模式下始终高对比可读
+.site-brand-container {
+  .brand,
+  .site-title {
+    color: var(--brand-color);
+  }
+}
+
+// 文章与正文标题层级：沉稳深炭（暗色下为柔和亮白），保持 Gemini 卡片清晰层次
+.post-body h1,
+.post-body h2,
+.post-body h3,
+.post-body h4,
+.post-body h5,
+.post-body h6,
+.posts-expand .post-title,
+.posts-expand .post-title-link,
+.posts-collapse .collection-title,
+.category-all-page .category-all-title,
+.tag-cloud .tag-cloud-title {
+  color: var(--heading-color);
+}
+
+.posts-expand .post-title-link {
+  border-bottom: 0;
+
+  &::before {
+    background: var(--accent-color);
+  }
+
+  &:hover {
+    color: var(--accent-color);
+  }
+}
+
+// 导航与侧栏保持克制中性文字，仅在激活/悬停时点缀青绿强调色
+.menu .menu-item a,
+.site-state-item a,
+.links-of-author-item a,
+.post-meta a,
+.post-tags a,
+.post-nav-item a,
+.pagination .page-number,
+.pagination .extend,
+.footer a,
+.post-toc .nav a {
+  color: var(--text-color);
+
+  &:hover {
+    color: var(--accent-color);
+    border-bottom-color: var(--accent-color);
+  }
+}
+
+.menu .menu-item-active a {
+  color: var(--accent-color);
+}
+
+.sidebar .sidebar-nav li:hover,
+.sidebar .sidebar-nav .sidebar-nav-active,
+.post-toc ol a:hover,
+.post-toc .nav .active > a,
+.post-toc .nav .active-current > a {
+  color: var(--accent-color);
+  border-bottom-color: var(--accent-color);
+}
+
+// 柔和 Gemini 卡片边缘与圆角质感
+.main-inner .post-block,
+.main-inner .pagination,
+.sidebar-inner {
+  border-radius: 6px;
+}
+
++desktop() {
+  .header-inner {
+    border-radius: 6px;
+    overflow: hidden;
+  }
+}
+
+// 正文阅读排版：舒适行高 1.78、清晰的段落节奏与克制的青绿强调
+.post-body {
+  line-height: 1.78;
+  letter-spacing: 0.015em;
+  color: var(--text-color);
+
+  p {
+    margin: 0 0 1.25em;
+  }
+
+  h2 {
+    margin-top: 2.1em;
+    margin-bottom: 0.85em;
+    padding-bottom: 0.35em;
+    border-bottom: 1px solid var(--subtle-border);
+  }
+
+  h3 {
+    margin-top: 1.65em;
+    margin-bottom: 0.65em;
+    border-bottom: 1px dotted var(--subtle-border);
+  }
+
+  a {
+    color: var(--accent-color);
+    border-bottom: 1px solid var(--subtle-border);
+
+    &:hover {
+      color: var(--accent-hover-color);
+      border-bottom-color: var(--accent-hover-color);
+    }
+  }
+
+  strong {
+    color: var(--heading-color);
+  }
+
+  blockquote {
+    background: var(--blockquote-bg);
+    border-left: 3px solid var(--accent-color);
+    border-radius: 0 6px 6px 0;
+    color: var(--blockquote-color);
+    margin: 1.2em 0;
+    padding: 0.75em 1.1em;
+
+    p:last-child {
+      margin-bottom: 0;
+    }
+  }
+
+  img {
+    border-radius: 6px;
+  }
+
+  table {
+    border-color: var(--subtle-border);
+
+    th, td {
+      border-color: var(--subtle-border);
+    }
+
+    th {
+      color: var(--heading-color);
+    }
+  }
+
+  // 行内代码与代码块：亮色清爽浅灰青质地，暗色统一深灰底配 monokai 语法高亮
+  :not(pre) > code {
+    background: var(--inline-code-bg);
+    color: var(--inline-code-color);
+    border-radius: 4px;
+    padding: 0.15em 0.4em;
+    font-size: 0.88em;
+  }
+
+  figure.highlight {
+    border: 1px solid var(--code-block-border);
+    border-radius: 6px;
+    background: var(--code-block-bg);
+
+    .gutter pre {
+      background: var(--code-gutter-bg);
+      color: var(--code-gutter-fg);
+    }
+
+    .code pre {
+      background: transparent;
+    }
+  }
+}
+
+// 阅读全文按钮轻圆角
+.btn {
+  border-radius: 4px;
+}
+
+// 文末 follow_me 区块：用克制青绿边框替换默认红线，与整体视觉统一
+.followme {
+  background: var(--card-bg-color);
+  border-left: 3px solid var(--accent-color);
+  border-radius: 0 6px 6px 0;
+
+  .social-list .social-item .social-link {
+    color: var(--text-color);
+
+    &:hover {
+      color: var(--accent-color);
+    }
+  }
 }
