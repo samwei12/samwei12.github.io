@@ -23,8 +23,8 @@ $lxgw-mono = 'Fira Code', 'JetBrains Mono', 'LXGW WenKai Mono', ui-monospace, SF
   --code-block-border: #e5ebe8;
   --code-gutter-bg: #edf2f0;
   --code-gutter-fg: #6b7280;
-  --selection-bg: #0f766e;
-  --selection-color: #ffffff;
+  --selection-bg: rgba(15, 118, 110, 0.16);
+  --selection-color: inherit;
   --menu-item-bg-color: #f1f5f4;
   --table-row-odd-bg-color: #f8faf9;
   --table-row-hover-bg-color: #eef5f3;
@@ -58,8 +58,8 @@ $lxgw-mono = 'Fira Code', 'JetBrains Mono', 'LXGW WenKai Mono', ui-monospace, SF
     --code-block-border: #353a40;
     --code-gutter-bg: #24282c;
     --code-gutter-fg: #8b949e;
-    --selection-bg: #0f766e;
-    --selection-color: #f0fdfa;
+    --selection-bg: rgba(45, 212, 191, 0.25);
+    --selection-color: inherit;
     --menu-item-bg-color: #2e3238;
     --table-row-odd-bg-color: #2a2e33;
     --table-row-hover-bg-color: #32373d;
@@ -68,9 +68,20 @@ $lxgw-mono = 'Fira Code', 'JetBrains Mono', 'LXGW WenKai Mono', ui-monospace, SF
     --btn-default-color: #2dd4bf;
     --btn-default-border-color: #2dd4bf;
     --btn-default-hover-bg: #0f766e;
-    --btn-default-hover-color: #f0fdfa;
-    --btn-default-hover-border-color: #0f766e;
+    --btn-default-hover-color: #ffffff;
+    --btn-default-hover-border-color: #14b8a6;
   }
+}
+
+// 柔和通透的文字选中高亮：保留原文字色（不反白），正文与行内 code 选中时视觉连贯自然
+::selection {
+  background: var(--selection-bg);
+  color: inherit;
+}
+
+.post-body :not(pre) > code::selection {
+  background: var(--selection-bg);
+  color: inherit;
 }
 
 body,
@@ -131,29 +142,72 @@ figure.highlight code {
 .post-meta a,
 .post-tags a,
 .post-nav-item a,
-.pagination .page-number,
-.pagination .extend,
 .footer a,
-.post-toc .nav a {
+.post-toc .nav a,
+.post-toc .nav .nav-link {
   color: var(--text-color);
 
-  &:hover {
+  &:hover,
+  &:focus-visible {
     color: var(--accent-color);
     border-bottom-color: var(--accent-color);
   }
 }
 
+.menu .menu-item a.menu-item-active,
 .menu .menu-item-active a {
   color: var(--accent-color);
 }
 
+.menu .menu-item .badge {
+  background: var(--subtle-border);
+  color: var(--text-color);
+  text-shadow: none;
+}
+
 .sidebar .sidebar-nav li:hover,
 .sidebar .sidebar-nav .sidebar-nav-active,
+.sidebar-toc-active .sidebar-nav-toc,
+.sidebar-toc-active .sidebar-nav-toc:hover,
+.sidebar-overview-active .sidebar-nav-overview,
+.sidebar-overview-active .sidebar-nav-overview:hover,
 .post-toc ol a:hover,
+.post-toc .nav .nav-link:hover,
+.post-toc .nav .nav-link:focus-visible,
 .post-toc .nav .active > a,
-.post-toc .nav .active-current > a {
+.post-toc .nav .active > .nav-link,
+.post-toc .nav .active-current > a,
+.post-toc .nav .active-current > .nav-link,
+.post-toc .nav .active-current > .nav-link:hover {
   color: var(--accent-color);
   border-bottom-color: var(--accent-color);
+}
+
+// 分页控件：统一下/上边框与激活页高对比青绿填充
+.pagination {
+  .prev,
+  .next,
+  .extend,
+  .page-number {
+    border-top-color: var(--subtle-border);
+    border-radius: 4px;
+    color: var(--text-color);
+
+    &:hover,
+    &:focus-visible {
+      color: var(--accent-color);
+      border-top-color: var(--accent-color);
+      border-bottom-color: var(--accent-color);
+    }
+  }
+
+  .page-number.current,
+  .page-number.current:hover,
+  .page-number.current:focus-visible {
+    background: var(--btn-default-hover-bg);
+    border-color: var(--btn-default-hover-border-color);
+    color: var(--btn-default-hover-color) !important;
+  }
 }
 
 // 柔和 Gemini 卡片边缘与圆角质感
@@ -193,11 +247,12 @@ figure.highlight code {
     border-bottom: 1px dotted var(--subtle-border);
   }
 
-  a {
+  a:not(.btn):not(.headerlink):not(.header-anchor) {
     color: var(--accent-color);
     border-bottom: 1px solid var(--subtle-border);
 
-    &:hover {
+    &:hover,
+    &:focus-visible {
       color: var(--accent-hover-color);
       border-bottom-color: var(--accent-hover-color);
     }
@@ -261,21 +316,115 @@ figure.highlight code {
   }
 }
 
-// 阅读全文按钮轻圆角
-.btn {
+// 按钮统一规范（含正文内 .post-button .btn）：显式守护明暗模式默认态与悬停/焦点态高对比度
+.btn,
+.post-body .btn,
+.post-button .btn {
+  background: var(--btn-default-bg);
+  border: 1.5px solid var(--btn-default-border-color);
   border-radius: 4px;
+  color: var(--btn-default-color);
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+
+  &:hover,
+  &:focus,
+  &:focus-visible,
+  &:active {
+    background: var(--btn-default-hover-bg);
+    border-color: var(--btn-default-hover-border-color);
+    color: var(--btn-default-hover-color) !important;
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--accent-color);
+    outline-offset: 2px;
+  }
 }
 
-// 文末 follow_me 区块：用克制青绿边框替换默认红线，与整体视觉统一
+// 返回顶部按钮：对齐主题青绿体系，避免悬停切到默认橙色或低对比
+.back-to-top {
+  background: var(--theme-color);
+  border: 1px solid var(--subtle-border);
+  border-radius: 4px;
+  color: #f8fafc;
+
+  &:hover,
+  &:focus-visible {
+    background: var(--btn-default-hover-bg);
+    border-color: var(--btn-default-hover-border-color);
+    color: var(--btn-default-hover-color);
+  }
+}
+
+// 搜索弹窗：同步明暗色板与高对比关闭按钮/高亮词
+.search-popup {
+  background: var(--content-bg-color);
+  border: 1px solid var(--subtle-border);
+  color: var(--text-color);
+
+  .search-header {
+    background: var(--card-bg-color);
+    border-bottom: 1px solid var(--subtle-border);
+  }
+
+  .search-icon,
+  .popup-btn-close {
+    color: var(--text-color);
+  }
+
+  .popup-btn-close {
+    &:hover,
+    &:hover .fa,
+    &:focus-visible {
+      color: var(--accent-color);
+    }
+  }
+
+  input.search-input {
+    color: var(--heading-color);
+
+    &::placeholder {
+      color: var(--code-gutter-fg);
+    }
+  }
+
+  a.search-result-title {
+    color: var(--heading-color);
+
+    &:hover,
+    &:focus-visible {
+      color: var(--accent-color);
+      border-bottom-color: var(--accent-color);
+    }
+  }
+
+  p.search-result {
+    border-bottom-color: var(--subtle-border);
+    color: var(--text-color);
+  }
+}
+
+mark.search-keyword {
+  background: var(--selection-bg);
+  border-bottom: 1px solid var(--accent-color);
+  border-radius: 2px;
+  color: var(--accent-color);
+  padding: 0 2px;
+}
+
+// 文末 follow_me 区块：用克制青绿边框替换默认红线，统一链接与微信 span 悬停高对比
 .followme {
   background: var(--card-bg-color);
   border-left: 3px solid var(--accent-color);
   border-radius: 0 6px 6px 0;
+  color: var(--text-color);
 
-  .social-list .social-item .social-link {
+  .social-list .social-item a.social-link,
+  .social-list .social-item span.social-link {
     color: var(--text-color);
 
-    &:hover {
+    &:hover,
+    &:focus-visible {
       color: var(--accent-color);
     }
   }
