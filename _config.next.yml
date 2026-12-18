@@ -289,6 +289,10 @@ post_navigation: left
 # For more information: https://www.w3.org/TR/resource-hints/#preconnect
 preconnect: true
 
+# Disable entrance animations (animate.css + motion.js) for faster first paint.
+motion:
+  enable: false
+
 
 # Set the text alignment in the posts.
 text_align:
@@ -390,9 +394,6 @@ google_site_verification: IVnB92k7tcKIU6EbcSbfeUZyHe6iZXfr8n8MLn5Dicw
 # See: https://ziyuan.baidu.com/site
 baidu_site_verification: code-t8FLQNbxbq
 
-# Enable baidu push so that the blog will push the url to baidu automatically which is very helpful for SEO.
-baidu_push: true
-
 # Local search
 # Dependencies: https://github.com/theme-next/hexo-generator-searchdb
 local_search:
@@ -412,91 +413,38 @@ comments:
   # Available values: tabs | buttons
   style: tabs
   # Choose a comment system to be displayed by default
-  # Available values: disqus | disqusjs | changyan | livere | gitalk | utterances | isso
-  active: 
-    # - changyan
-    - disqus
-    # - gitalk
+  # Available values: disqus | disqusjs | livere | gitalk | utterances | isso
+  active:
   # Setting `true` means remembering the comment system selected by the visitor
   storage: true
   # Lazyload all comment systems.
   lazyload: true
   # Modify icons and texts for any style, here are some examples
   nav:
-    # changyan:
-    #   text: 畅言
-    #   order: -2
-    disqus:
-      text: Load Disqus
-      order: -3
-    # gitalk:
-    #   text: Load Gitalk
-    #   order: -1
 
 disqus:
-  enable: true
-  shortname: blog-samwei12-cn
-  count: true
-
-# changyan
-changyan:
   enable: false
-  appid: cyxs4giNL
-  appkey: d0fbb9b1d7ceae53411c897dc0eea5f6
-  count: true
-
-# Gitalk
-# Demo: https://gitalk.github.io
-gitalk:
-  enable: false
-  github_id: samwei12  # Github repo owner
-  repo: Gitalk # Repository name to store issues
-  client_id: d629796e781af87fd27f # Github Application Client ID
-  client_secret: 55b4645e66412cd3b68af0761c9da3949ca321fe # Github Application Client Secret
-  admin_user: samwei12 # GitHub repo owner and collaborators, only these guys can initialize github issues
-  distraction_free_mode: true # Facebook-like distraction free mode
-  # Gitalk's display language depends on user's browser or system environment
-  # If you want everyone visiting your site to see a uniform language, you can set a force language value
-  # 避免403错误，参考： https://cuiqingcai.com/30010.html
-  # https://github.com/gitalk/gitalk/issues/433
-  proxy: 'https://cors-anywhere.azm.workers.dev/https://github.com/login/oauth/access_token'
-  # Available values: en, es-ES, fr, ru, zh-CN, zh-TW
-  language:
-    - en
-    - zh-CN
-    - zh-TW
+  shortname:
+  count: false
 
 # ---------------------------------------------------------------
 # Statistics and Analytics
 # See: https://theme-next.org/docs/third-party-services/statistics-and-analytics
 # ---------------------------------------------------------------
 
+# Note: Traffic analytics is handled by Cloudflare Web Analytics (auto-injected on samwei12.cn).
 # Google Analytics
 google_analytics:
-  tracking_id: UA-138655615-1
+  tracking_id:
   only_pageview: false
 
 # Baidu Analytics ID
-baidu_analytics: 0e544ca0deddf3c9254cfe12d87a504c
-
-
-# Show number of visitors to each article.
-# You can visit https://www.leancloud.cn get AppID and AppKey.
-leancloud_visitors:
-  enable: false
-  app_id: VPDYe1jWZ6OTKyIIN5LLntkR-MdYXbMMI
-  app_key: 96K0LxMMLefKMgoLIahE1KFH
-  # Required for apps from CN region
-  server_url: https://vpdye1jw.api.lncldglobal.com
-  # Dependencies: https://github.com/theme-next/hexo-leancloud-counter-security
-  # If you don't care about security in lc counter and just want to use it directly
-  # (without hexo-leancloud-counter-security plugin), set the `security` to `false`.
-  security: false
+baidu_analytics:
 
 # Show Views / Visitors of the website / page with busuanzi.
 # Get more information on http://ibruce.info/2015/04/04/busuanzi
 busuanzi_count:
-  enable: true
+  enable: false
   total_visitors: true
   total_visitors_icon: fa fa-user
   total_views: true

@@ -131,6 +131,10 @@ markdown:
     smartLists: true
     smartypants: true
 
+# hexo-renderer-marked options (native browser image lazy-loading)
+marked:
+    lazyload: true
+
 # 插件列表
 # plugins:
 # rss
@@ -163,16 +167,6 @@ search:
 
 sitemap:
     path: sitemap.xml
-# baidu
-baidusitemap:
-    path: sitemap.xml
-
-leancloud_counter_security:
-    enable_sync: false
-    app_id: VPDYe1jWZ6OTKyIIN5LLntkR-MdYXbMMI
-    app_key: 96K0LxMMLefKMgoLIahE1KFH
-    username: samwei12 # Will be asked while deploying if is left blank
-    password: XUUSEuGbd1vBFCMn8NM4Pxh8 # Recommmended to be left blank. Will be asked while deploying if is left blank
 
 # 推荐文章
 related_posts:
