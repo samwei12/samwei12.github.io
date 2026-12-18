@@ -7,6 +7,10 @@ cache:
 # Remove unnecessary files after hexo generate.
 minify: true
 
+custom_file_path:
+  head: source/_data/head.njk
+  style: source/_data/styles.styl
+
 rss:
 
 # ---------------------------------------------------------------

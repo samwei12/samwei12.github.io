@@ -1,0 +1,20 @@
+// 全局正文与标题优先使用 ZeoSeven 公益网字 CDN 提供的霞鹜文楷（LXGW WenKai），
+// 代码块与行内代码保持等宽字体；不改动 NexT 暗色模式变量与移动端响应式规则。
+$lxgw-sans = 'LXGW WenKai', 'LXGW WenKai Screen', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif
+$lxgw-mono = 'Fira Code', 'JetBrains Mono', 'LXGW WenKai Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace
+
+body,
+h1, h2, h3, h4, h5, h6,
+.site-title,
+.post-body,
+.posts-expand .post-meta-container {
+  font-family: $lxgw-sans;
+}
+
+pre,
+code,
+figure.highlight,
+figure.highlight pre,
+figure.highlight code {
+  font-family: $lxgw-mono;
+}
