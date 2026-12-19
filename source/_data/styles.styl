@@ -460,3 +460,55 @@ mark.search-keyword {
     }
   }
 }
+
+// 首页文章卡片封面预览图：仅在 .posts-expand 列表页展示，清晰呈现图表主体且不裁切文字
+.posts-expand .post-block .post-cover {
+  margin: 0 auto 24px;
+  text-align: center;
+
+  .post-cover-link {
+    align-items: center;
+    background: var(--card-bg-color);
+    border: 1px solid var(--subtle-border);
+    border-radius: 10px;
+    display: inline-flex;
+    justify-content: center;
+    max-width: unquote('min(100%, 640px)');
+    overflow: hidden;
+    padding: 6px;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+
+    &:hover,
+    &:focus-visible {
+      border-color: rgba(15, 118, 110, 0.42);
+      box-shadow: 0 6px 20px rgba(15, 118, 110, 0.08);
+    }
+
+    &:focus-visible {
+      outline: 2px solid var(--accent-color);
+      outline-offset: 2px;
+    }
+  }
+
+  .post-cover-img {
+    border-radius: 6px;
+    display: block;
+    height: auto;
+    max-height: 310px;
+    max-width: 100%;
+    object-fit: contain;
+    width: auto;
+  }
+
+  +mobile() {
+    margin-bottom: 18px;
+
+    .post-cover-link {
+      padding: 5px;
+    }
+
+    .post-cover-img {
+      max-height: 220px;
+    }
+  }
+}

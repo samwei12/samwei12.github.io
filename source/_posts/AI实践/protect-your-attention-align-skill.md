@@ -9,6 +9,8 @@ tags:
 categories:
   - AI实践
 description: 为什么主力编码模型的防御性长文最消耗注意力，以及如何用一个五项 align Skill 把满屏流水压成十秒内能拍板的短对齐。
+cover: https://learner.oss-cn-hangzhou.aliyuncs.com/blog/protect-your-attention-align-skill/before-after-zh.png
+cover_alt: 加对齐约束前后对比（脱敏示意）：无约束长文 vs 五项对齐简报
 ---
 
 同一个主力编码模型、同一个任务，一条回复 6,400 多字符，下一条 640 字符。重点不在把字数压短，而在怎么保护人的核心注意力：让 AI 发过来的内容一眼就能看明白，方向对不对、到底需要我做什么。

@@ -9,6 +9,8 @@ tags:
 categories:
   - AI实践
 description: 用平铺标题标签与零 Token 确定性脚本改造原生 Chrome 书签，实现人和 AI 共管同一份书签。
+cover: https://learner.oss-cn-hangzhou.aliyuncs.com/blog/chrome-bookmarks-flat-tags/chrome-bookmarks-comparison.png
+cover_alt: 原生文件夹、外挂或专用浏览器与平铺标签脚本三种方案结构与体验对比
 ---
 
 都 AI 时代了，为什么还要折腾浏览器书签？因为现在大量日常工作依然重度依赖浏览器。各种文档、工具后台、仪表盘和参考资料全在网页里，网址多到根本记不住。
